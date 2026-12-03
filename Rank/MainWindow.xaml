@@ -1,0 +1,139 @@
+﻿<Window x:Class="RankSort.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:RankSort"
+        Title="从夯到拉" Height="850" Width="1000"
+        Icon="/hangla.ico"
+        WindowStartupLocation="CenterScreen"
+        Background="#F0F0F0">
+    <Window.Resources>
+        <local:BoolToColorConverter x:Key="BoolToColorConverter"/>
+
+        <DataTemplate x:Key="ImageTemplate">
+            <Border Margin="3" 
+                    Background="Transparent" 
+                    BorderBrush="{Binding IsMarked, Converter={StaticResource BoolToColorConverter}}" 
+                    BorderThickness="3" 
+                    CornerRadius="3" 
+                    Padding="3"
+                    MouseRightButtonDown="RemoveImage" 
+                    MouseMove="StartDrag"
+                    MouseDown="ImageMouseDown"
+                    Tag="{Binding}"
+                    VerticalAlignment="Center">
+                <Image Source="{Binding ImageSource}" 
+                       Width="80" Height="80" 
+                       Stretch="UniformToFill"
+                       VerticalAlignment="Center"/>
+            </Border>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="160"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="始终还是它 从夯到拉" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+
+        <Grid Grid.Row="1" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="120"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.Column="0" Grid.Row="0" Background="#FE0000" BorderBrush="#333" BorderThickness="1" Margin="19,4,796,121" Grid.ColumnSpan="2" Grid.RowSpan="2">
+                <TextBlock Text="夯" VerticalAlignment="Center" HorizontalAlignment="Center" FontWeight="Bold" FontSize="24" Foreground="Black"/>
+            </Border>
+            <Border Grid.Column="0" Grid.Row="0" Background="#FEB903" BorderBrush="#333" BorderThickness="1" Margin="19,110,796,9" Grid.RowSpan="2" Grid.ColumnSpan="2">
+                <TextBlock Text="顶级" VerticalAlignment="Center" HorizontalAlignment="Center" FontWeight="Bold" FontSize="24"/>
+            </Border>
+            <Border Grid.Column="0" Grid.Row="1" Background="#FFF000" BorderBrush="#333" BorderThickness="1" Margin="19,101,796,18" Grid.RowSpan="2" Grid.ColumnSpan="2">
+                <TextBlock Text="人上人" VerticalAlignment="Center" HorizontalAlignment="Center" FontWeight="Bold" FontSize="24"/>
+            </Border>
+            <Border Grid.Column="0" Grid.Row="2" Background="#FFF0BE" BorderBrush="#333" BorderThickness="1" Margin="19,91,796,28" Grid.RowSpan="2" Grid.ColumnSpan="2">
+                <TextBlock Text="NPC" VerticalAlignment="Center" HorizontalAlignment="Center" FontWeight="Bold" FontSize="24"/>
+            </Border>
+            <Border Grid.Column="0" Grid.Row="3" Background="#FFFFFF" BorderBrush="#333" BorderThickness="1" Margin="19,82,796,40" Grid.RowSpan="2" Grid.ColumnSpan="2">
+                <TextBlock Text="拉完了" VerticalAlignment="Center" HorizontalAlignment="Center" FontWeight="Bold" Foreground="Black" FontSize="24"/>
+            </Border>
+
+            <ListBox x:Name="RankHang" Grid.Column="1" Grid.Row="0" AllowDrop="True" Drop="RankDrop" DragEnter="RankDragEnter"
+                     Background="#DBDBD9" Margin="46,4,2,121" BorderBrush="#333" BorderThickness="1"
+                     ItemsSource="{Binding Hang}" ItemTemplate="{StaticResource ImageTemplate}" Grid.RowSpan="2">
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel/>
+                    </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+            </ListBox>
+            <ListBox x:Name="RankTop" Grid.Column="1" AllowDrop="True" Drop="RankDrop" DragEnter="RankDragEnter"
+                     Background="#DBDBD9" Margin="46,110,2,9" BorderBrush="#333" BorderThickness="1"
+                     ItemsSource="{Binding Top}" ItemTemplate="{StaticResource ImageTemplate}" Grid.RowSpan="2">
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel/>
+                    </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+            </ListBox>
+            <ListBox x:Name="RankElite" Grid.Column="1" Grid.Row="1" AllowDrop="True" Drop="RankDrop" DragEnter="RankDragEnter"
+                     Background="#DBDBD9" Margin="46,101,2,18" BorderBrush="#333" BorderThickness="1"
+                     ItemsSource="{Binding Elite}" ItemTemplate="{StaticResource ImageTemplate}" Grid.RowSpan="2">
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel/>
+                    </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+            </ListBox>
+            <ListBox x:Name="RankNPC" Grid.Column="1" Grid.Row="2" AllowDrop="True" Drop="RankDrop" DragEnter="RankDragEnter"
+                     Background="#DBDBD9" Margin="46,91,2,28" BorderBrush="#333" BorderThickness="1"
+                     ItemsSource="{Binding NPC}" ItemTemplate="{StaticResource ImageTemplate}" Grid.RowSpan="2">
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel/>
+                    </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+            </ListBox>
+            <ListBox x:Name="RankLame" Grid.Column="1" Grid.Row="3" AllowDrop="True" Drop="RankDrop" DragEnter="RankDragEnter"
+                     Background="#DBDBD9" Margin="46,82,2,39" BorderBrush="#333" BorderThickness="1"
+                     ItemsSource="{Binding Lame}" ItemTemplate="{StaticResource ImageTemplate}" Grid.RowSpan="2">
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel/>
+                    </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+            </ListBox>
+        </Grid>
+
+        <Border Grid.Row="2" Background="#ECF0F1" BorderBrush="#BDC3C7" BorderThickness="2" CornerRadius="10" Padding="10"
+                Height="150" AllowDrop="True" Drop="WaitingDrop" DragEnter="WaitingDragEnter">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="📁 拖拽图片到此处 (右键移除 | 中键标记)" FontSize="14" Foreground="#7F8C8D" 
+                           HorizontalAlignment="Center" Margin="0,0,0,5"/>
+                <ListBox x:Name="WaitingList" Grid.Row="1" ItemsSource="{Binding Waiting}" 
+                         ItemTemplate="{StaticResource ImageTemplate}"
+                         Background="Transparent" BorderThickness="0"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel/>
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+                </ListBox>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
